@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farsi Vocabulary Challenge - Chapter 28_Lesson 1</title>
+<style>
+  body {
+    font-family: "Times New Roman", serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 10px;
+  }
+  h1, h2, #vocab-word, #context-section {
+    text-align: center;
+  }
+  h1 {
+    font-weight: bold;
+    font-size: 1.9rem;
+    margin-bottom: 0;
+  }
+  h2 {
+    font-weight: normal;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  #vocab-word {
+    font-size: 1.65rem; /* slightly smaller than before but larger than before-reduced */
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  #answers {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  .answer-box {
+    color: white;
+    font-family: "Times New Roman", serif;
+    font-size: 1.4rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .answer-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.35);
+  }
+  .answer-box:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.25) inset;
+  }
+  .color-blue { background-color: #2196f3; }
+  .color-orange { background-color: #ff9800; }
+  .color-purple { background-color: #9c27b0; }
+  .answer-box .feedback { margin-left: 15px; font-size: 1.5rem; }
+  #context-section {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  #reveal-btn {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 7px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  #reveal-btn.active {
+    background-color: #4caf50;
+    box-shadow: 0 0 15px #4caf50;
+  }
+  #reveal-indicator {
+    display: none;
+    text-align: center; /* center both arrow and text */
+    animation: bounce 1s infinite;
+    margin-top: 5px;
+  }
+  #reveal-arrow {
+    display: block;
+    font-size: 1.5rem;  /* bigger arrow */
+    margin-bottom: 2px;
+  }
+  #reveal-text {
+    display: block;
+    font-size: 1.2rem;
+    color: brown;       /* font color brown */
+    font-weight: bold;  /* bold text */
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  #farsi-context {
+    filter: blur(6px);
+    font-size: 1.4rem;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    user-select: none;
+    min-height: 55px;
+    margin: 0 auto;
+    max-width: 600px;
+  }
+  #farsi-context.context-clear { filter: none; user-select: text; }
+  #english-context {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+    min-height: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.1rem;
+  }
+  audio { width: 100%; margin-top: 10px; outline: none; }
+  #navigation { display: flex; justify-content: space-between; align-items: center; }
+  button {
+    font-family: "Times New Roman", serif;
+    font-size: 1rem;
+    padding: 10px 18px;
+    cursor: pointer;
+    background-color: #2196f3;
+    border: none;
+    border-radius: 6px;
+    color: white;
+  }
+  button:disabled { background-color: #90caf9; cursor: not-allowed; }
+  #progress-text { font-size: 1rem; }
+  @media (max-width: 480px) {
+    body { margin: 10px; }
+    .answer-box { font-size: 1rem; padding: 8px 15px; }
+  }
+  #audio-mc-section {
+    display: none;
+    text-align: center;
+    margin-top: 25px;
+  }
+  #audio-mc-section p {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  #audio-mc-section .answer-box {
+    font-size: 1.3rem;
+    margin: 12px auto;
+    max-width: 650px;
+    padding: 10px 20px;
+    border: none;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+  }
+  #audio-mc-section .answer-box .feedback {
+    font-size: 1.6rem;
+    margin-left: 15px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Farsi Vocabulary Challenge</h1>
+<h2>Chapter 28_Lesson 1</h2>
+
+<div id="vocab-word">Loading...</div>
+<div id="answers"></div>
+
+<div id="context-section">
+  <button id="reveal-btn">Reveal Context</button>
+  <div id="reveal-indicator">
+    <span id="reveal-arrow">⬆️</span>
+    <span id="reveal-text">Now you can click Reveal Context! 🎉</span>
+  </div>
+  <div id="farsi-context">...</div>
+  <div id="english-context"></div>
+  <audio id="audio-player" controls preload="none">
+    <source src="" type="audio/wav" />
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<div id="audio-mc-section"></div>
+
+<div id="navigation">
+  <button id="back-btn">Back</button>
+  <div id="progress-text"></div>
+  <button id="next-btn">Next</button>
+</div>
+
+<script>
+const vocabData = [
+ {
+    word: "اِمام / اَئِمِّه",
+    correct: "imam(s), religious leader",
+    distractors: ["prophet", "aunt"],
+    farsiContext: "در مراسم عاشورا، مردم با حضور در حسینیه یاد اِمام حسین و دیگر اَئِمّه را گرامی می‌دارند و با دعا و نوحه عشق و احترام خود را نشان می‌دهند",
+    englishContext: "During Ashura, people attend the Hosseiniyeh to honor Imam Hussein and other Imams, expressing their love and respect through prayers and elegies",
+    audio: "01.wav",
+    multipleChoice: [
+      {
+        question: "During Ashura, people attend the Hosseiniyeh primarily to:",
+        options: [
+          { answer: "Express love and respect through prayers and elegies", correct: true },
+          { answer: "Socialize with other community members", correct: false },
+          { answer: "Learn general Islamic history", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "اِمامِ زَمان",
+    correct: "the last imam of Shiites",
+    distractors: ["prayer leader", "a religious scholar"],
+    farsiContext: "شیعیان امیدوارند که با ظهور اِمامِ زمان، عدالت و صلح در جهان برقرار شود و همه مردم به راه درست هدایت شوند",
+    englishContext: "Shiites hope that with the appearance of Imam Mahdi, justice and peace will prevail in the world, and everyone will be guided to the right path",
+    audio: "02.wav",
+    multipleChoice: [
+      {
+        question: "Shiites hope that with the appearance of Imam Mahdi:",
+        options: [
+          { answer: "Justice will prevail, and nations will unite on the right path", correct: false },
+          { answer: "Peace and justice will prevail, guiding everyone to the right path", correct: true },
+          { answer: "Pilgrimage rituals will increase, ensuring justice and peace", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "باشُکوه",
+    correct: "magnificent, glorious",
+    distractors: ["simple", "ordinary"],
+    farsiContext: "مراسم عزاداری در حسینیه باشُکوه برگزار شد و مردم با نوحه‌خوانی، سینه‌زنی و روشن کردن شمع‌ها فضای معنوی و تاثیرگذاری ایجاد کردند",
+    englishContext: "The mourning ceremony was held magnificently in the Hosseiniyeh, and people created a spiritual and moving atmosphere by singing elegies, beating their chests, and lighting candles",
+    audio: "03.wav",
+    multipleChoice: [
+      {
+        question: "The mourning ceremony in the Hosseiniyeh is best described as:",
+        options: [
+          { answer: "Magnificent, but casual with limited participation", correct: false },
+          { answer: "Small and spiritual, creating a moving atmosphere", correct: false },
+          { answer: "Magnificent, creating a spiritual and moving atmosphere", correct: true }
+        ]
+      }
+    ]
+  },
+  {
+    word: "بُزُرگداشت",
+    correct: "commemoration, tribute",
+    distractors: ["celebration", "competition"],
+    farsiContext: "هیئت‌ها هر سال برای بُزُرگداشت شهدای کربلا مراسم برگزار می‌کنند، رُوضه می‌خوانند و نذورات خود را بین مردم تقسیم می‌کنند",
+    englishContext: "Groups hold ceremonies every year to commemorate the martyrs of Karbala, recite elegies, and distribute offerings among the people",
+    audio: "04.wav",
+    multipleChoice: [
+      {
+        question: "Annual ceremonies to commemorate the martyrs of Karbala typically include:",
+        options: [
+          { answer: "Reciting elegies and sharing offerings among participants", correct: true },
+          { answer: "Distributing offerings and organizing public debates", correct: false },
+          { answer: "Performing theatrical plays related to Karbala", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "بَشَریَت",
+    correct: "humanity",
+    distractors: ["individual wealth", "personal success"],
+    farsiContext: "پیام امام حسین برای بَشَریَت این بود که باید در برابر ظلم ایستادگی کرد، به دیگران کمک کرد و همواره راه حق را دنبال کرد",
+    englishContext: "Imam Hussein’s message for humanity was that we must stand against oppression, help others, and always follow the path of truth",
+    audio: "05.wav",
+    multipleChoice: [
+      {
+        question: "Imam Hussein’s message for humanity emphasized:",
+        options: [
+          { answer: "Helping others, following the path of truth, but avoiding direct confrontation with oppression", correct: false },
+          { answer: "Standing against oppression, helping others, and following the path of truth", correct: true },
+          { answer: "Standing against oppression, helping others, but prioritizing personal truth", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+  word: "پَیام",
+  correct: "message",
+  distractors: ["letter", "invitation"],
+  farsiContext: "پَیام عاشورا یادآور شجاعت، فداکاری و ایستادگی امام حسین در برابر ظلم و بی‌عدالتی است",
+  englishContext: "The message of Ashura reminds everyone of Imam Hussein’s courage, sacrifice, and resistance against oppression and injustice",
+  audio: "06.wav",
+  multipleChoice: [
+    {
+      question: "The message of Ashura primarily reminds people of:",
+      options: [
+        { answer: "Imam Hussein’s courage, sacrifice, and resistance against injustice", correct: true },
+        { answer: "Imam Hussein’s sacrifice, devotion, and call for spiritual purification", correct: false },
+        { answer: "Courage, faith, and the importance of religious rituals", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "تاسوعا",
+  correct: "the 9th day of the month of Muharram",
+  distractors: ["celebration", "Ramadan feast"],
+  farsiContext: "در تاسوعا، مردم با عزاداری، نوحه‌خوانی و سینه‌زنی خود را برای ورود به روز عاشورا آماده می‌کنند",
+  englishContext: "On Tasua, people mourn, recite elegies, and beat their chests to prepare for Ashura",
+  audio: "07.wav",
+  multipleChoice: [
+    {
+      question: "On Tasua, people usually:",
+      options: [
+        { answer: "Mourn, pray silently, and reflect in solitude", correct: false },
+        { answer: "Mourn, recite elegies, and beat their chests", correct: true },
+        { answer: "Recite elegies, beat their chests, and prepare feasts", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "تَبریک گُفتَن",
+  correct: "to congratulate",
+  distractors: ["to celebrate", "to greet each other"],
+  farsiContext: "«مسلمانان شیعه در روز ولادت امام زمان به یکدیگر تبریک می‌گویند و این روز را با شادی جشن می‌گیرند",
+  englishContext: "On the birthday of Imam Mahdi, Shia Muslims congratulate one another and celebrate this day with joy",
+  audio: "08.wav",
+  multipleChoice: [
+    {
+      question: "On the birth of Imam Mahdi, Shia Muslims:",
+      options: [
+        { answer: "Congratulate the religious leader and celebrate together", correct: false },
+        { answer: "Congratulate one another and celebrate the day with joy", correct: true },
+        { answer: "Celebrate that day and hug each other", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "حِس",
+  correct: "feeling, sense",
+  distractors: ["thought", "reason"],
+  farsiContext: "در رُوضه‌خوانی، حِس غم و همدردی با شهدای کربلا در چهره و رفتار مردم دیده می‌شود",
+  englishContext: "During the elegy recitation, the feeling of sorrow and empathy with the martyrs of Karbala is visible on people’s faces and behavior",
+  audio: "09.wav",
+  multipleChoice: [
+    {
+      question: "During Ashura, people demonstrate empathy for the martyrs primarily through:",
+      options: [
+        { answer: "Facial expressions and visible behavior", correct: true },
+        { answer: "Well-behaved actions", correct: false },
+        { answer: "Silent reflection and visible facial expressions", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "حَضرَت",
+  correct: "holiness (title)",
+  distractors: ["teacher", "leader"],
+  farsiContext: "حَضرَت امام حسین برای شیعیان نمونه‌ای از شجاعت، فداکاری و پایبندی به حقیقت است",
+  englishContext: "His Holiness, Imam Hussein, is an example of courage, sacrifice, and adherence to truth for Shiites",
+  audio: "10.wav",
+  multipleChoice: [
+    {
+      question: "For Shiites, Imam Hussein is considered an example of:",
+      options: [
+        { answer: "Courage, truth, and sacrifice", correct: true },
+        { answer: "Sacrifice, authority, and courage", correct: false },
+        { answer: "Adherence to truth, personal gain, and courage", correct: false }
+      ]
+    }
+  ]
+},
+  {
+    "word": "داعِش",
+    "correct": "ISIS",
+    "distractors": ["Taliban", "Hamas"],
+    "farsiContext": "داعش باعث شد بسیاری از مسلمانان در مناطق مختلف با ترس، بی‌عدالتی و مشکلات فراوان روبه‌رو شوند",
+    "englishContext": "ISIS caused many Muslims in different regions to experience fear, injustice, and numerous difficulties",
+    "audio": "11.wav",
+    "multipleChoice": [
+      {
+        "question": "ISIS caused many Muslims in different regions to experience:",
+        "options": [
+          { "answer": "Injustice, fear, and political reforms", "correct": false },
+          { "answer": "Fear, numerous difficulties, and injustice", "correct": true },
+          { "answer": "Fear, oppression, and hardships", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "رسم , رسوم",
+    "correct": "tradition(s), custom(s)",
+    "distractors": ["official", "sketch"],
+    "farsiContext": "سینه‌زنی و زنجیرزنی در روز عاشورا جزو رسوم سنتی عزاداری برای بزرگداشت شهیدان است",
+    "englishContext": "Chest-beating and chain-beating during Ashura are traditional mourning customs honoring martyrs",
+    "audio": "12.wav",
+    "multipleChoice": [
+      {
+        "question": "Chest-beating and chain-beating during Ashura are:",
+        "options": [
+          { "answer": "Celebrate Ashura with joyful rituals", "correct": false },  
+          { "answer": "Express personal grief by following traditional customs", "correct": false },
+          { "answer": "Traditional mourning customs honoring martyrs", "correct": true }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "رُوضه‌خوانی",
+    "correct": "elegy recitation",
+    "distractors": ["singing", "rehearsal"],
+    "farsiContext": "در ایام محرم، روضه‌خوانی یکی از اصلی‌ترین مراسم مذهبی است که مردم در آن به یاد امام حسین گریه و سوگواری می‌کنند",
+    "englishContext": "During the month of Muharram, rozeh-khani (religious lamentation recitation) is one of the main religious ceremonies in which people weep and mourn in memory of Imam Hussein",
+    "audio": "13.wav",
+    "multipleChoice": [
+      {
+        "question": "Rozeh-khani during Muharram is best described as:",
+        "options": [
+          { "answer": "Transmit lessons of sacrifice through lamentation", "correct": false },
+          { "answer": "Weep and mourn in remembrance of Imam Hussein", "correct": true },
+          { "answer": "Honor Imam Hussein through casual community gatherings", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "سَربَسته",
+    "correct": "indoor, covered",
+    "distractors": ["public", "headband"],
+    "farsiContext": "مراسم عاشورا معمولاً در مکان‌های سربسته برگزار می‌شود تا مردم بتوانند در امنیت و راحتی عزاداری کنند",
+    "englishContext": "Ashura ceremonies are often held indoors to allow people to mourn together safely and comfortably",
+    "audio": "14.wav",
+    "multipleChoice": [
+      {
+        "question": "Ashura ceremonies are often held indoors to:",
+        "options": [
+          { "answer": "Allow people to mourn together safely and comfortably", "correct": true },
+          { "answer": "Keep the rituals private and pleasant", "correct": false },
+          { "answer": "Limit participation", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "سینه‌زَنی",
+    "correct": "chest-beating",
+    "distractors": ["self-harming", "cutting oneself"],
+    "farsiContext": "سینه‌زنی در عاشورا برای بزرگداشت امام حسین و ابراز همدردی با مصیبت‌های او انجام می‌شود",
+    "englishContext": "Beating chests during Ashura serves to honor Imam Hussein and demonstrate empathy",
+    "audio": "15.wav",
+    "multipleChoice": [
+      {
+        "question": "During Ashura, chest-beating is performed primarily to:",
+        "options": [
+          { "answer": "Improve physical fitness through self-flagellation", "correct": false },
+          { "answer": "Honor Imam Hussein and demonstrate empathy", "correct": true },
+          { "answer": "Commemorate Imam Hussein mainly as a cultural tradition", "correct": false }
+        ]
+      }
+    ]
+  },
+{
+    "word": "شَهید",
+    "correct": "martyr",
+    "distractors": ["witness", "testimony"],
+    "farsiContext": "امام حسین و یارانش در کربلا شَهید شدند تا عدالت و حقیقت را به مردم نشان دهند و راه ایستادگی را به یادگار بگذارند",
+    "englishContext": "Imam Hussein and his companions were martyred in Karbala to show justice and truth to the people and leave a legacy of standing firm",
+    "audio": "16.wav",
+    "multipleChoice": [
+      {
+        "question": "Imam Hussein and his companions were martyred in Karbala to:",
+        "options": [
+          { "answer": "Demonstrate personal bravery and perseverance", "correct": false },
+          { "answer": "Uphold justice and truth, leaving a lasting legacy", "correct": true },
+          { "answer": "Be remembered and honored by future generations", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "صَدَقِه دادَن",
+    "correct": "to give alms",
+    "distractors": ["to give alimony", "to pay the dowry"],
+    "farsiContext": "مردم در عاشورا به نیازمندان صَدَقِه می‌دهند و نذورات خود را بین همه تقسیم می‌کنند تا برکت یاد شهیدان حفظ شود",
+    "englishContext": "People give alms to the needy and share their offerings during Ashura",
+    "audio": "17.wav",
+    "multipleChoice": [
+      {
+        "question": "People give alms during Ashura to:",
+        "options": [
+          { "answer": "Distribute offerings to participants of rituals", "correct": false },
+          { "answer": "Preserve blessings and honor the martyrs", "correct": true },
+          { "answer": "Help the needy families of martyrs", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "صُلح",
+    "correct": "peace",
+    "distractors": ["victory", "patience"],
+    "farsiContext": "پیام امام حسین به مردم صُلح، عدالت و ایستادگی در برابر ظلم بود و همه شیعیان باید این پیام را در زندگی خود رعایت کنند",
+    "englishContext": "Imam Hussein’s message was about peace, justice, and standing against oppression, and all Shia muslim should follow it in their lives",
+    "audio": "18.wav",
+    "multipleChoice": [
+      {
+        "question": "Imam Hussein’s message emphasized:",
+        "options": [
+          { "answer": "Standing against oppression and promoting justice", "correct": true },
+          { "answer": "Peacefully pursue justice in times of suppression", "correct": false },
+          { "answer": "Follow his message mainly during times of personal hardship", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "ظُلم",
+    "correct": "oppression",
+    "distractors": ["justice", "truth"],
+    "farsiContext": "امام حسین در برابر ظُلم یزید ایستاد و به مردم نشان داد که هیچ‌کس نباید ظلم را بپذیرد و همیشه باید برای حق تلاش کرد",
+    "englishContext": "Imam Hussein stood against Yazid’s oppression and showed people that no one should accept injustice and that they must always strive for truth",
+    "audio": "19.wav",
+    "multipleChoice": [
+      {
+        "question": "Imam Hussein stood against Yazid’s oppression to:",
+        "options": [
+          { "answer": "Inspire political reforms", "correct": false },
+          { "answer": "Show that injustice must never be accepted", "correct": true },
+          { "answer": "Form military alliances", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "ظُهور کَردَن",
+    "correct": "to appear",
+    "distractors": ["to disappear", "to be unveiled"],
+    "farsiContext": "شیعیان امیدوارند که اِمامِ زمان به زودی ظُهور کند و جهان را پر از عدالت و صلح کند",
+    "englishContext": "Shiites hope that Imam Mahdi will appear soon and fill the world with justice and peace",
+    "audio": "20.wav",
+    "multipleChoice": [
+      {
+        "question": "Shiites hope that Imam Mahdi will:",
+        "options": [
+          { "answer": "Bring personal fortune to followers", "correct": false },
+          { "answer": "Rule over the world peacefully and fairly", "correct": false },
+          { "answer": "Appear soon and fill the world with justice and peace", "correct": true }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "عاشورا",
+    "correct": "the 10th day in Muharram when Imam (Hossein) was killed",
+    "distractors": ["the 9th day of the Islamic month of Muharram", "the end of Ramadan"],
+    "farsiContext": "در عاشورا، مردم با عزاداری، نوحه‌خوانی و سینه‌زنی یاد شهیدان کربلا را گرامی می‌دارند و درس‌های ایثار و شجاعت را یاد می‌گیرند",
+    "englishContext": "On Ashura, people mourn, recite elegies, and beat their chests to honor the martyrs of Karbala and learn lessons of sacrifice and courage",
+    "audio": "21.wav",
+    "multipleChoice": [
+      {
+        "question": "On Ashura, people:",
+        "options": [
+          { "answer": "Mourn, recite elegies, and beat their chests to honor martyrs", "correct": true },
+          { "answer": "Attend instructional sessions to practice chest-beating rituals for Muharram", "correct": false },
+          { "answer": "Join classes to study bravery and learn ways of devoting themselves to martyrdom", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "عَدل",
+    "correct": "justice",
+    "distractors": ["judge", "jury"],
+    "farsiContext": "امام حسین برای برقراری عَدل و مبارزه با ظلم جان خود را فدا کرد تا مردم همیشه عدالت را به یاد داشته باشند",
+    "englishContext": "Imam Hussein sacrificed his life for justice and to fight oppression so that people always remember justice",
+    "audio": "22.wav",
+    "multipleChoice": [
+      {
+        "question": "Imam Hussein sacrificed his life to:",
+        "options": [
+          { "answer": "Defend justice by establishing armed groups and forces", "correct": false },
+          { "answer": "Fight oppression and uphold justice", "correct": true },
+          { "answer": "Promote peace by avoiding tyranny", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "عَزاداری",
+    "correct": "mourning (ceremony)",
+    "distractors": ["celebration", "fasting"],
+    "farsiContext": "در عَزاداری عاشورا، مردم با نوحه خواندن، سینه‌زنی و حضور در هیئت‌ها یاد شهیدان را گرامی می‌دارند",
+    "englishContext": "During Ashura mourning, people recite elegies, beat their chests, and attend groups to honor the martyrs",
+    "audio": "23.wav",
+    "multipleChoice": [
+      {
+        "question": "During Ashura mourning, people:",
+        "options": [
+          { "answer": "Recite elegies, beat chests, and participate in groups", "correct": true },
+          { "answer": "Visit the houses of martyrs and practice chest-beating there", "correct": false },
+          { "answer": "Participate in groups to share the stories of Karbala", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "عِشق",
+    "correct": "love",
+    "distractors": ["lover", "affection"],
+    "farsiContext": "عِشق مردم به امام حسین باعث می‌شود که هر سال در عاشورا و تاسوعا با شور و احساس بیشتری شرکت کنند",
+    "englishContext": "People’s love for Imam Hussein makes them participate every year in Ashura and Tasua with more passion and emotion",
+    "audio": "24.wav",
+    "multipleChoice": [
+      {
+        "question": "People’s love for Imam Hussein motivates them to:",
+        "options": [
+          { "answer": "Attend rituals annually with passion", "correct": true },
+          { "answer": "Attend rituals mainly to observe the ceremonies", "correct": false },
+          { "answer": "Attend rituals mainly to provoke public sentiment", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "مَذهَب / مَذاهِب",
+    "correct": "religion(s)",
+    "distractors": ["religious", "sectarian"],
+    "farsiContext": "شیعیان در عاشورا با توجه به مَذهب خود، مراسم ویژه‌ای برای یاد شهیدان کربلا برگزار می‌کنند",
+    "englishContext": "Shiites, according to their religion, hold special ceremonies during Ashura to remember the martyrs of Karbala",
+    "audio": "25.wav",
+    "multipleChoice": [
+      {
+        "question": "Shiites hold special ceremonies during Ashura primarily to:",
+        "options": [
+          { "answer": "Promote sectarian ceremonies within Shiism", "correct": false },
+          { "answer": "Remember the martyrs of Karbala", "correct": true },
+          { "answer": "Pay attention to the rituals of Shiism", "correct": false }
+        ]
+      }
+    ]
+  },
+  {
+  word: "مُناسِبَت",
+  correct: "occasion",
+  distractors: ["appropriate", "reasonable"],
+  farsiContext: "عاشورا یک مُناسِبَت ویژه برای یاد امام حسین و یارانش است و مردم هر سال آن را با احترام برگزار می‌کنند",
+  englishContext: "Ashura is a special occasion to remember Imam Hussein and his companions, and people hold it every year with respect",
+  audio: "26.wav",
+  multipleChoice: [
+    {
+      question: "Ashura is a special occasion to:",
+      options: [
+        { answer: "Celebrate cultural traditions and entertain participants", correct: false }, 
+        { answer: "To honor the people attending the rituals of Ashura", correct: false },
+        { answer: "Commemorate Imam Hussein and his companions with respect", correct: true }
+      ]
+    }
+  ]
+},
+{
+  word: "مُنجی",
+  correct: "savior",
+  distractors: ["prophet", "lifeguard"],
+  farsiContext: "شیعیان باور دارند که اِمامِ زمان مُنجی است و جهان را از ظلم و فساد نجات می‌دهد",
+  englishContext: "Shiites believe that Imam Mahdi is the savior who will rescue the world from oppression and corruption",
+  audio: "27.wav",
+  multipleChoice: [
+    {
+      question: "Shiites believe Imam Mahdi is:",
+      options: [
+        { answer: "A prophet of the end times who will end darkness and oppression", correct: false },
+        { answer: "A savior who will rescue the world from oppression", correct: true },
+        { answer: "A savior who delivers people trapped in corruption and darkness", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "میلاد",
+  correct: "birth, birthday",
+  distractors: ["tower", "death"],
+  farsiContext: "مردم در میلاد ائمه با شادی و دعا، یاد و اخلاق آنان را گرامی می‌دارند",
+  englishContext: "On the birth of the Imams, people celebrate with joy and prayers, honoring their memory and values",
+  audio: "28.wav",
+  multipleChoice: [
+    {
+      question: "On the birthday of the Imams, people:",
+      options: [
+        { answer: "Hold mourning ceremonies", correct: false },
+        { answer: "Show respect and behave politely during celebration", correct: false },
+        { answer: "Celebrate with joy, prayers, and offerings", correct: true }
+      ]
+    }
+  ]
+},
+{
+  word: "نَذر، نَذری / نُذورات",
+  correct: "offering(s)",
+  distractors: ["idea(s)", "perspective(s)"],
+  farsiContext: "در عاشورا مردم نذری درست می‌کنند و بین مردم و نیازمندان تقسیم می‌کنند تا برکت یاد شهیدان حفظ شود",
+  englishContext: "During Ashura, people prepare offerings and distribute them among people and the needy to preserve the blessings of remembering the martyrs",
+  audio: "29.wav",
+  multipleChoice: [
+    {
+      question: "During Ashura, people make:",
+      options: [
+        { answer: "Food and distribute only among the families of martyrs", correct: false },
+        { answer: "Food and distribute to others and keep martyrs’ memory alive", correct: true },
+        { answer: "Food and distribute to gain personal blessing", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "نیمِه‌ ‌شَعبان",
+  correct: "the birthday of the twelfth Imam",
+  distractors: ["midnight", "َYalda night"],
+  farsiContext: "شیعیان در نیمه‌شعبان جشن می‌گیرند و به یاد اِمام زمان دعا می‌کنند و نذری می‌دهند",
+  englishContext: "Shiites celebrate on the birthday of the twelfth Imam, pray for Imam Mahdi, and give offerings",
+  audio: "30.wav",
+  multipleChoice: [
+    {
+      question: "What do Shiites do to honor this special occasion?:",
+      options: [
+        { answer: "Praying for Imam Mahdi and giving offerings", correct: true },
+        { answer: "Celebrate the Prophet’s birthday and worship God", correct: false },
+        { answer: "Perform Ashura mourning rituals", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "واقِعِه",
+  correct: "event, incident",
+  distractors: ["celebration", "location"],
+  farsiContext: "حادثه کربلا یک واقِعِه مهم در تاریخ شیعیان است که همه ساله یادآوری می‌شود",
+  englishContext: "The event of Karbala is an important incident in Shia history that is remembered every year",
+  audio: "31.wav",
+  multipleChoice: [
+    {
+      question: "The event of Karbala is considered:",
+      options: [
+        { answer: "An insignificant historical occurrence, but still remembered", correct: false },
+        { answer: "An important historical event commemorated only in recent times", correct : false },
+        { answer: "A major Shia historical event remembered annually", correct: true }
+      ]
+    }
+  ]
+},
+{
+  word: "وِلادَت",
+  correct: "birthday",
+  distractors: ["death", "mourning"],
+  farsiContext: "وِلادَت ائمه فرصت خوبی است تا مردم با دعا و نذر، محبت و احترام خود را نشان دهند",
+  englishContext: "The birthday of the Imams is a good opportunity for people to show their love and respect through prayers and offerings",
+  audio: "32.wav",
+  multipleChoice: [
+    {
+      question: "The birthday of the Imams provides an opportunity to:",
+      options: [
+        { answer: "Show love and respect through prayers and offerings", correct: true },
+        { answer: "Demonstrate respect through attending gatherings and praying", correct: false },
+        { answer: "Express admiration by organizing celebrations related to prayers", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "یار / یاران",
+  correct: "comrade(s)",
+  distractors: ["enemies", "assistant"],
+  farsiContext: "یاران امام حسین در کربلا جان خود را فدا کردند تا حق و عدالت را زنده نگه دارند",
+  englishContext: "Imam Hussein’s companions sacrificed their lives in Karbala to keep truth and justice alive",
+  audio: "33.wav",
+  multipleChoice: [
+    {
+      question: "Imam Hussein’s companions sacrificed their lives in Karbala to:",
+      options: [
+        { answer: "Uphold truth and justice", correct: true },
+        { answer: "Defend their own honor and status", correct: false },
+        { answer: "Support their community with focusing on justice", correct: false }
+      ]
+    }
+  ]
+},
+{
+  word: "هِیئَت (هِیاَت)",
+  correct: "delegation, group",
+  distractors: ["life", "indoor gathering"],
+  farsiContext: "هیئت‌ها در عاشورا با برگزاری نوحه‌خوانی و سینه‌زنی یاد شهیدان را زنده نگه می‌دارند و مردم را به شرکت در مراسم دعوت می‌کنند",
+  englishContext: "Groups hold Ashura ceremonies with elegy recitation and chest-beating to honor the martyrs and invite people to participate",
+  audio: "34.wav",
+  multipleChoice: [
+    {
+      question: "Groups hold Ashura ceremonies to:",
+      options: [
+        { answer: "Honor martyrs with recitations while focusing on personal reflection", correct: false },
+        { answer: "Hold gatherings with chest-beating emphasizing general devotion", correct: false },
+        { answer: "Honor martyrs with elegy recitations and chest-beating and invite participation", correct: true }
+      ]
+    }
+  ]
+}
+];
+
+let currentIndex = 0;
+let currentChances = 0;
+let answeredCorrectly = false;
+
+const vocabWordElem = document.getElementById("vocab-word");
+const answersElem = document.getElementById("answers");
+const farsiContextElem = document.getElementById("farsi-context");
+const englishContextElem = document.getElementById("english-context");
+const audioPlayer = document.getElementById("audio-player");
+const backBtn = document.getElementById("back-btn");
+const nextBtn = document.getElementById("next-btn");
+const progressText = document.getElementById("progress-text");
+const revealBtn = document.getElementById("reveal-btn");
+const revealIndicator = document.getElementById("reveal-indicator");
+const audioMCSection = document.getElementById("audio-mc-section");
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function loadWord(index) {
+  const vocab = vocabData[index];
+  currentChances = 0;
+  answeredCorrectly = false;
+
+  vocabWordElem.textContent = vocab.word;
+
+  let options = [
+    { text: vocab.correct, isCorrect: true },
+    { text: vocab.distractors[0], isCorrect: false },
+    { text: vocab.distractors[1], isCorrect: false },
+  ];
+  options = shuffleArray(options);
+
+  answersElem.innerHTML = "";
+  const colors = ["color-blue", "color-orange", "color-purple"];
+  options.forEach((option, idx) => {
+    const div = document.createElement("div");
+    div.className = `answer-box ${colors[idx]}`;
+    div.textContent = option.text;
+    div.dataset.isCorrect = option.isCorrect;
+
+    const feedbackSpan = document.createElement("span");
+    feedbackSpan.className = "feedback";
+    div.appendChild(feedbackSpan);
+
+    div.addEventListener("click", () => {
+      if (answeredCorrectly) return;
+      if (div.classList.contains("disabled")) return;
+
+      currentChances++;
+
+      if (option.isCorrect) {
+        feedbackSpan.textContent = "✅";
+        answeredCorrectly = true;
+        disableAllExcept(div);
+        if (vocab.multipleChoice) showAudioMC(vocab.multipleChoice[0]);
+      } else {
+        feedbackSpan.textContent = "❌";
+        if (currentChances >= 2) {
+          showCorrectAnswer();
+          disableAllExcept(null);
+          if (vocab.multipleChoice) showAudioMC(vocab.multipleChoice[0]);
+        } else {
+          div.classList.add("disabled");
+        }
+      }
+    });
+
+    answersElem.appendChild(div);
+  });
+
+  farsiContextElem.textContent = vocab.farsiContext;
+  farsiContextElem.classList.remove("context-clear");
+  englishContextElem.textContent = "";
+  revealBtn.disabled = true;
+  revealBtn.classList.remove("active");
+  revealIndicator.style.display = "none";
+
+  audioPlayer.src = vocab.audio;
+  audioPlayer.load();
+
+  progressText.textContent = `Vocabulary ${index + 1} of ${vocabData.length}`;
+  backBtn.disabled = index === 0;
+  nextBtn.disabled = index === vocabData.length - 1;
+
+  audioMCSection.style.display = "none";
+}
+
+function disableAllExcept(exceptDiv) {
+  const answerBoxes = answersElem.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box !== exceptDiv) box.classList.add("disabled"); });
+}
+
+function showCorrectAnswer() {
+  const answerBoxes = answersElem.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box.dataset.isCorrect === "true") box.querySelector(".feedback").textContent = "✅"; });
+}
+
+function showAudioMC(mcData) {
+  if (!mcData) return;
+  audioMCSection.style.display = "block";
+  audioMCSection.innerHTML = "";
+
+  const questionElem = document.createElement("p");
+  questionElem.textContent = mcData.question;
+  audioMCSection.appendChild(questionElem);
+
+  mcData.options.forEach((opt, idx) => {
+    const div = document.createElement("div");
+    const colors = ["color-blue", "color-orange", "color-purple"];
+    div.className = `answer-box ${colors[idx]}`;
+    div.dataset.correct = opt.correct;
+    div.textContent = opt.answer;
+
+    const feedbackSpan = document.createElement("span");
+    feedbackSpan.className = "feedback";
+    div.appendChild(feedbackSpan);
+
+    div.addEventListener("click", () => {
+      if (div.classList.contains("disabled")) return;
+
+      if (opt.correct) {
+        feedbackSpan.textContent = "✅";
+        revealBtn.disabled = false;
+        revealBtn.classList.add("active");
+        revealIndicator.style.display = "block";
+        disableAllAudioExcept(div);
+      } else {
+        feedbackSpan.textContent = "❌";
+        div.classList.add("disabled");
+        const remaining = audioMCSection.querySelectorAll(".answer-box:not(.disabled)");
+        if (remaining.length === 1) {
+          remaining[0].querySelector(".feedback").textContent = "✅";
+          revealBtn.disabled = false;
+          revealBtn.classList.add("active");
+          revealIndicator.style.display = "block";
+          disableAllAudioExcept(remaining[0]);
+        }
+      }
+    });
+
+    audioMCSection.appendChild(div);
+  });
+}
+
+function disableAllAudioExcept(exceptDiv) {
+  const answerBoxes = audioMCSection.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box !== exceptDiv) box.classList.add("disabled"); });
+}
+
+revealBtn.addEventListener("click", () => {
+  farsiContextElem.classList.add("context-clear");
+  englishContextElem.textContent = vocabData[currentIndex].englishContext;
+  revealBtn.disabled = true;
+  revealBtn.classList.remove("active");
+  revealIndicator.style.display = "none";
+});
+
+backBtn.addEventListener("click", () => {
+  if (currentIndex > 0) { currentIndex--; loadWord(currentIndex); }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentIndex < vocabData.length - 1) { currentIndex++; loadWord(currentIndex); }
+});
+
+loadWord(currentIndex);
+</script>
+<!-- celebration + feedback system -->
+<style>
+  #gif-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  .celebration-gif {
+    position: absolute;
+    object-fit: contain;
+    animation: floatUp 2200ms cubic-bezier(.2,.9,.2,1) forwards;
+    will-change: transform, opacity;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(-160px) scale(1.45) rotate(20deg); }
+  }
+
+  #try-again {
+    color: red;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  #try-again.show {
+    opacity: 1;
+  }
+</style>
+
+<div id="gif-container"></div>
+<div id="try-again"></div>
+
+<audio id="sound-correct" src="correct.mp3" preload="auto"></audio>
+<audio id="sound-wrong" src="wrong.mp3" preload="auto"></audio>
+
+<script>
+(function(){
+  const gifList = [
+    "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif",
+    "https://media.giphy.com/media/26gsiCIKW7ANEmxKE/giphy.gif",
+    "https://media.giphy.com/media/3o7TKMt1VVNkHV2PaE/giphy.gif",
+    "https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif"
+  ];
+
+  const container = document.getElementById("gif-container");
+  const tryAgainEl = document.getElementById("try-again");
+  const soundCorrect = document.getElementById("sound-correct");
+  const soundWrong = document.getElementById("sound-wrong");
+
+  function spawnGifAt(x, y) {
+    const img = document.createElement("img");
+    img.src = gifList[Math.floor(Math.random() * gifList.length)];
+    img.className = "celebration-gif";
+
+    const size = 60 + Math.floor(Math.random() * 120); // 60–180 px
+    img.style.width = size + "px";
+    img.style.height = size + "px";
+
+    const offsetX = Math.floor(Math.random() * 120) - 60;
+    const offsetY = Math.floor(Math.random() * 60) - 30;
+    img.style.left = (x - size/2 + offsetX) + "px";
+    img.style.top = (y - size/2 + offsetY) + "px";
+
+    img.style.transform = `rotate(${Math.floor(Math.random() * 50) - 25}deg)`;
+
+    container.appendChild(img);
+
+    setTimeout(() => img.remove(), 2400);
+  }
+
+  function burstAt(x, y) {
+    const count = 3 + Math.floor(Math.random() * 3); // 3–5 gifs
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => spawnGifAt(
+        x + Math.floor(Math.random()*50-25),
+        y + Math.floor(Math.random()*30-15)
+      ), i * 100);
+    }
+  }
+
+  function showTryAgain() {
+    tryAgainEl.textContent = "❌ Try again";
+    tryAgainEl.classList.add("show");
+    setTimeout(() => tryAgainEl.classList.remove("show"), 1500);
+  }
+
+  document.addEventListener("click", function(e) {
+    const answerBox = e.target.closest(".answer-box");
+    if (!answerBox) return;
+
+    const isCorrect = answerBox.dataset.correct === "true" ||
+                      answerBox.dataset.isCorrect === "true" ||
+                      answerBox.getAttribute("data-is-correct") === "true";
+
+    if (isCorrect) {
+      soundCorrect.currentTime = 0;
+      soundCorrect.play();
+      burstAt(e.pageX || window.innerWidth/2, e.pageY || window.innerHeight/2);
+    } else {
+      soundWrong.currentTime = 0;
+      soundWrong.play();
+      showTryAgain();
+    }
+  });
+})();
+</script>
+<!-- end celebration + feedback system -->
+</body>
+</html>
